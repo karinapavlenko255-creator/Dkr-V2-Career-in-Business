@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДКР (І семестр) — Варіант 2 | Кар’єра в бізнесі: Підприємницький успіх</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Times New Roman', Times, Georgia, serif !important; }
+        body {
+            background: radial-gradient(circle at top left, #f8fafc 0%, #eef2f6 50%, #e2e8f0 100%);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .academic-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+        }
+        .gold-accent {
+            border-top: 4px solid #1e3a8a;
+        }
+        @media print {
+            body { background: #fff !important; color: #000 !important; font-size: 12pt; }
+            .no-print { display: none !important; }
+            .print-box { border: 1.5px solid #1e293b !important; box-shadow: none !important; }
+            @page { margin: 1.2cm; size: A4; }
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Верхня панель -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white py-5 px-4 sm:px-8 shadow-lg border-b-2 border-amber-500/80 no-print">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Директорська контрольна робота • І семестр</p>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide mt-0.5">Кар’єра в бізнесі: Підприємницький успіх — Варіант 2</h1>
+            </div>
+            <div id="statusBadge" class="hidden items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-white/20 text-base">
+                <span class="text-slate-200">Порушень вкладок:</span>
+                <span id="violationCounter" class="font-bold text-emerald-300 text-lg">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальне вікно попередження про порушення академічної доброчесності -->
+    <div id="violationModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-red-600">
+            <div class="flex items-center gap-3 text-red-600 mb-3">
+                <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <h2 class="text-xl font-bold">Зафіксовано порушення!</h2>
+            </div>
+            <p class="text-slate-800 text-base leading-relaxed mb-3">
+                Ви вийшли з вікна тестування або перемкнули вкладку браузера. Подію записано до протоколу роботи з фіксацією точного часу.
+            </p>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-3.5 text-base text-red-900 mb-5">
+                <p><strong>Загальна кількість порушень:</strong> <span id="modalViolationCount">1</span></p>
+                <p><strong>Штраф до підсумкової оцінки:</strong> -<span id="modalPenaltyPoints">1</span> бал(и)</p>
+            </div>
+            <button type="button" onclick="closeViolationModal()" class="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white font-bold text-base rounded-xl transition cursor-pointer">
+                Зрозуміло, повернутися до роботи
+            </button>
+        </div>
+    </div>
+
+    <!-- Спливаюче повідомлення -->
+    <div id="toastMessage" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl border border-slate-700 z-40 hidden max-w-sm text-base no-print"></div>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ЕКРАН 1: Академічна доброчесність, Критерії та Реєстрація -->
+        <section id="introScreen" class="space-y-6 no-print">
+            <!-- Блок академічної доброчесності -->
+            <div class="academic-card gold-accent rounded-2xl p-6 sm:p-7">
+                <div class="flex items-start gap-3.5 mb-4">
+                    <div class="p-2.5 bg-amber-100 text-amber-900 rounded-xl border border-amber-300 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Правила академічної доброчесності</h2>
+                        <p class="text-base text-slate-600">Обов’язково ознайомтеся перед початком виконання контрольної роботи</p>
+                    </div>
+                </div>
+                <ul class="space-y-2.5 text-base text-slate-800 list-disc pl-6 leading-relaxed">
+                    <li>Директорська контрольна робота виконується <strong>індивідуально та самостійно</strong> без підказок і сторонніх ресурсів.</li>
+                    <li><strong>Заборонено копіювати та вставляти текст</strong> у поля відповідей — усі пропущені терміни та розв’язання бізнес-задачі вводяться лише власноруч з клавіатури.</li>
+                    <li><strong>Заборонено згортати вікно браузера, закривати або перемикати вкладки</strong> під час виконання завдань.</li>
+                    <li>Кожен вихід із вікна тесту фіксується системою автоматично: за кожне порушення оцінка <strong>знижується на 1 бал</strong>, а точний час виходу вноситься до фінального PDF-протоколу для викладача.</li>
+                    <li>Під час виконання роботи підказки щодо правильності відповідей відсутні.</li>
+                </ul>
+            </div>
+
+            <!-- Блок критеріїв оцінювання -->
+            <div class="academic-card rounded-2xl p-6 sm:p-7">
+                <h2 class="text-xl font-bold text-slate-900 mb-1">Критерії оцінювання (12-бальна шкала)</h2>
+                <p class="text-base text-slate-600 mb-4">Максимальна кількість балів за роботу — <strong>12 балів</strong> (рівень складності — 4,45 з 5):</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-base text-left border-collapse border border-slate-300">
+                        <thead class="bg-slate-100 text-slate-900">
+                            <tr>
+                                <th class="p-3 border border-slate-300 font-bold">Блок завдань</th>
+                                <th class="p-3 border border-slate-300 font-bold text-center w-28">Макс. бал</th>
+                                <th class="p-3 border border-slate-300 font-bold">Критерії нарахування</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-800">
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold">Блок № 1. Тестові завдання (8 × 0,5 б.)</td>
+                                <td class="p-3 border border-slate-300 text-center font-bold">4 бали</td>
+                                <td class="p-3 border border-slate-300">0,5 бала — обрано єдину правильну відповідь; 0 балів — відповідь неправильна або пропущена.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold">Блок № 2. Відповідність (4 пари × 0,5 б.)</td>
+                                <td class="p-3 border border-slate-300 text-center font-bold">2 бали</td>
+                                <td class="p-3 border border-slate-300">0,5 бала за кожну правильно встановлену логічну пару («інструмент — призначення»).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold">Блок № 3. Встав пропущені терміни (4 × 0,5 б.)</td>
+                                <td class="p-3 border border-slate-300 text-center font-bold">2 бали</td>
+                                <td class="p-3 border border-slate-300">0,5 бала за кожен точно вписаний ключовий термін щодо цілей SMART і селф-брендингу.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold">Блок № 4. Бізнес-задача на мислення</td>
+                                <td class="p-3 border border-slate-300 text-center font-bold">4 бали</td>
+                                <td class="p-3 border border-slate-300">1 бал — правильні обчислення терміну окупності та ROI; 1,5 бала — SMART-ціль; 1,5 бала — сильна ціннісна пропозиція бренду.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <strong>Рівні навчальних досягнень:</strong> 1–3 бали — початковий; 4–6 балів — середній; 7–9 балів — достатній; 10–12 балів — високий.
+                </div>
+            </div>
+
+            <!-- Реєстрація студента -->
+            <div class="academic-card rounded-2xl p-6 sm:p-7">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Обов’язкова ідентифікація студента(ки)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div class="sm:col-span-2">
+                        <label for="studentName" class="block text-base font-bold text-slate-800 mb-1">Прізвище, ім’я та по батькові повністю <span class="text-red-600">*</span></label>
+                        <input type="text" id="studentName" placeholder="Впишіть власне ПІБ повністю..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-100 outline-none text-base">
+                    </div>
+                    <div>
+                        <label for="studentGroup" class="block text-base font-bold text-slate-800 mb-1">Номер групи <span class="text-red-600">*</span></label>
+                        <input type="text" id="studentGroup" placeholder="Впишіть групу..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 focus:ring-2 focus:ring-blue-100 outline-none text-base">
+                    </div>
+                </div>
+                <label class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer mb-5">
+                    <input type="checkbox" id="honestyCheck" class="mt-1 w-4 h-4 text-blue-800 rounded border-slate-300">
+                    <span class="text-base text-slate-800">Я підтверджую, що вказав(ла) власне прізвище та групу, зобов’язуюся працювати самостійно, не копіювати/вставляти текст та не виходити з вікна тесту.</span>
+                </label>
+                <button type="button" onclick="startTest()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-900 hover:bg-blue-800 text-white font-bold text-base rounded-xl shadow-md transition cursor-pointer">
+                    Розпочати виконання Варіанта 2
+                </button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 2: Проходження тесту -->
+        <section id="testScreen" class="hidden space-y-6 no-print">
+            <div class="academic-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-base text-blue-950 bg-blue-50/70 border-blue-200">
+                <div><strong>Виконавець:</strong> <span id="activeStudentInfo"></span></div>
+                <div class="text-sm text-blue-800 font-bold">Контроль вкладок та заборона вставки активні</div>
+            </div>
+
+            <!-- Блок 1 -->
+            <div class="academic-card rounded-2xl p-6 space-y-5">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xl font-bold text-slate-900">Блок № 1. Тестові завдання</h2>
+                    <p class="text-base text-slate-600">Оберіть одну правильну відповідь у кожному завданні (8 × 0,5 бала = 4 бали)</p>
+                </div>
+                <div id="mcqContainer" class="space-y-6"></div>
+            </div>
+
+            <!-- Блок 2 -->
+            <div class="academic-card rounded-2xl p-6 space-y-4">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xl font-bold text-slate-900">Блок № 2. Завдання на встановлення відповідності</h2>
+                    <p class="text-base text-slate-600">9. Співставте інструмент підприємця з його призначенням у розвитку бізнесу та кар’єри (4 × 0,5 бала = 2 бали)</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-base space-y-2 text-slate-800">
+                    <p><strong>а)</strong> Програми пільгового фінансування, гранти та ініціативи на кшталт «Зроблено в Україні» для підтримки МСБ.</p>
+                    <p><strong>б)</strong> Визначення власних сильних і слабких сторін, а також зовнішніх можливостей і загроз на ринку.</p>
+                    <p><strong>в)</strong> Єдиний стиль оформлення, кольори, логотип і подача, що роблять спеціаліста чи компанію впізнаваними.</p>
+                    <p><strong>г)</strong> Обґрунтування витрат, ринку збуту, ризиків та розрахунок окупності проєкту перед залученням коштів.</p>
+                </div>
+                <div id="matchingContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+            </div>
+
+            <!-- Блок 3: SMART та селф-брендинг -->
+            <div class="academic-card rounded-2xl p-6 space-y-4">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xl font-bold text-slate-900">Блок № 3. Завдання на заповнення пропусків</h2>
+                    <p class="text-base text-slate-600">10. Впишіть власноруч пропущені терміни у правила побудови селф-брендингу та постановки цілей за SMART (4 × 0,5 бала = 2 бали)</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-base leading-loose text-slate-900">
+                    Щоб перетворити підприємницьку ідею на чіткий план дій, використовують методологію <strong>(1)</strong>
+                    <input type="text" id="gap1" placeholder="термін 1" class="inline-block w-36 px-3 py-1 mx-1 rounded-lg border border-slate-400 bg-white font-bold text-blue-950 focus:border-blue-800 outline-none">,
+                    де мета має бути конкретною, вимірною, досяжною, релевантною та обмеженою в <strong>(2)</strong>
+                    <input type="text" id="gap2" placeholder="слово 2" class="inline-block w-36 px-3 py-1 mx-1 rounded-lg border border-slate-400 bg-white font-bold text-blue-950 focus:border-blue-800 outline-none">.<br>
+                    А для формування довіри клієнтів і партнерів у цифровому середовищі підприємець розвиває <strong>(3)</strong>
+                    <input type="text" id="gap3" placeholder="термін 3" class="inline-block w-48 px-3 py-1 mx-1 rounded-lg border border-slate-400 bg-white font-bold text-blue-950 focus:border-blue-800 outline-none">
+                    (особистий бренд), основою якого є щирість і <strong>(4)</strong>
+                    <input type="text" id="gap4" placeholder="слово 4" class="inline-block w-44 px-3 py-1 mx-1 rounded-lg border border-slate-400 bg-white font-bold text-blue-950 focus:border-blue-800 outline-none"> без фальші.
+                </div>
+            </div>
+
+            <!-- Блок 4: Бізнес-задача -->
+            <div class="academic-card rounded-2xl p-6 space-y-4">
+                <div class="border-b border-slate-200 pb-3">
+                    <h2 class="text-xl font-bold text-slate-900">Блок № 4. Бізнес-задача на підприємницьке мислення (4 бали)</h2>
+                    <p class="text-base text-slate-800 mt-2 leading-relaxed">
+                        <strong>Ситуація:</strong> Студент-водій планує запустити локальну службу експрес-доставки будматеріалів та запчастин по району на власному мікроавтобусі. На запуск бренду, рекламу, пакування та страхування потрібно <strong>60 000 грн</strong>. Очікується, що після сплати всіх витрат (пальне, амортизація, податки) чистий прибуток становитиме <strong>12 000 грн</strong> на місяць. Великі логістичні оператори доставляють такі вантажі за 2–3 дні, тоді як фермерам і майстрам деталі часто потрібні «сьогодні на сьогодні».
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="calcPayback" class="block text-base font-bold text-slate-800 mb-1">1а. Термін окупності стартових витрат (місяців):</label>
+                        <input type="number" step="any" id="calcPayback" placeholder="Впишіть число місяців..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-800 outline-none text-base">
+                    </div>
+                    <div>
+                        <label for="calcRoi" class="block text-base font-bold text-slate-800 mb-1">1б. Річний показник окупності інвестицій ROI (%):</label>
+                        <input type="number" step="any" id="calcRoi" placeholder="ROI = (Річний прибуток / Вкладення) × 100%" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-800 outline-none text-base">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="taskSmart" class="block text-base font-bold text-slate-800 mb-1">2. Сформулюйте для цього проєкту одну чітку ціль на перші 3 місяці за методикою SMART:</label>
+                    <textarea id="taskSmart" rows="3" placeholder="Наберіть ціль за критеріями SMART власноруч..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 outline-none text-base"></textarea>
+                </div>
+
+                <div>
+                    <label for="taskValueProp" class="block text-base font-bold text-slate-800 mb-1">3. Складіть коротку ціннісну пропозицію (1–2 речення) для особистого бренду підприємця в соцмережах, яка одразу покаже головну перевагу над великими службами доставки:</label>
+                    <textarea id="taskValueProp" rows="3" placeholder="Наберіть ціннісну пропозицію власноруч..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-800 outline-none text-base"></textarea>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                <button type="button" onclick="finishTest()" class="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base rounded-xl shadow-md transition cursor-pointer">
+                    Завершити роботу та сформувати звіт для PDF
+                </button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 3: Звіт для PDF та друку -->
+        <section id="reportScreen" class="hidden space-y-6">
+            <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                <div>
+                    <h2 class="text-xl font-bold text-emerald-400">Роботу завершено та зафіксовано!</h2>
+                    <p class="text-base text-slate-200 mt-1">Натисніть кнопку праворуч, у вікні друку оберіть <strong>«Зберегти як PDF»</strong> та прикріпіть файл викладачу.</p>
+                    <p class="text-base font-bold text-amber-300 mt-2">Натисніть завантажити PDF роботу і прикріпіть її у Classroom після виконання.</p>
+                </div>
+                <button type="button" onclick="window.print()" class="px-6 py-3.5 bg-blue-700 hover:bg-blue-600 text-white font-bold text-base rounded-xl shadow transition shrink-0 cursor-pointer">
+                    Завантажити PDF роботу
+                </button>
+            </div>
+
+            <div id="printableReport" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-300 space-y-6 print-box">
+                <div class="text-center border-b-2 border-slate-900 pb-4">
+                    <p class="text-xs uppercase tracking-widest text-slate-600 font-bold">Протокол результатів виконання</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">ДИРЕКТОРСЬКА КОНТРОЛЬНА РОБОТА (І семестр)</h2>
+                    <p class="text-base font-bold text-slate-800">Предмет: «Кар’єра в бізнесі: Підприємницький успіх» • Варіант 2</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-300 text-base">
+                    <div>
+                        <p class="text-slate-600 text-sm">Прізвище, ім’я, по батькові студента(ки):</p>
+                        <p id="repStudentName" class="font-bold text-slate-900 text-lg"></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-600 text-sm">Група / Дата та час завершення:</p>
+                        <p class="font-bold text-slate-900">Група № <span id="repStudentGroup"></span> • <span id="repTimestamp"></span></p>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-slate-300">
+                        <div>
+                            <span class="text-slate-700">Контроль академічної доброчесності: </span>
+                            <span id="repIntegrityStatus" class="font-bold"></span>
+                        </div>
+                        <div id="repViolationLog" class="text-sm text-red-700 mt-1"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base font-bold uppercase tracking-wider text-slate-900 mb-2">Зведена відомість оцінювання (12-бальна шкала)</h3>
+                    <table class="w-full text-base border-collapse border border-slate-400">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="p-2.5 border border-slate-400 text-left">Блок контрольної роботи</th>
+                                <th class="p-2.5 border border-slate-400 text-center w-24">Макс. бал</th>
+                                <th class="p-2.5 border border-slate-400 text-center w-44">Набраний бал</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2.5 border border-slate-400">Блок № 1. Тестові завдання (автоматична перевірка)</td>
+                                <td class="p-2.5 border border-slate-400 text-center">4,0</td>
+                                <td id="repScoreB1" class="p-2.5 border border-slate-400 text-center font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-400">Блок № 2. Завдання на відповідність (автоматична перевірка)</td>
+                                <td class="p-2.5 border border-slate-400 text-center">2,0</td>
+                                <td id="repScoreB2" class="p-2.5 border border-slate-400 text-center font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-400">Блок № 3. Пропущені терміни SMART і селф-брендингу (авто)</td>
+                                <td class="p-2.5 border border-slate-400 text-center">2,0</td>
+                                <td id="repScoreB3" class="p-2.5 border border-slate-400 text-center font-bold"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-400">Блок № 4. Бізнес-задача (розрахунки: авто / SMART і пропозиція: викладач)</td>
+                                <td class="p-2.5 border border-slate-400 text-center">4,0</td>
+                                <td id="repScoreB4" class="p-2.5 border border-slate-400 text-center font-bold"></td>
+                            </tr>
+                            <tr class="bg-red-50/70">
+                                <td class="p-2.5 border border-slate-400 font-bold text-red-900">Штраф за порушення академічної доброчесності (-1 бал за вихід)</td>
+                                <td class="p-2.5 border border-slate-400 text-center">—</td>
+                                <td id="repPenalty" class="p-2.5 border border-slate-400 text-center font-bold text-red-700"></td>
+                            </tr>
+                            <tr class="bg-slate-100 font-bold">
+                                <td class="p-2.5 border border-slate-400">ПОПЕРЕДНІЙ АВТОМАТИЧНИЙ БАЛ (Блоки 1–3 + розрахунок Блоку 4 мінус штраф):</td>
+                                <td class="p-2.5 border border-slate-400 text-center">9,0</td>
+                                <td id="repAutoTotal" class="p-2.5 border border-slate-400 text-center"></td>
+                            </tr>
+                            <tr class="bg-slate-200 font-bold">
+                                <td class="p-2.5 border border-slate-400">ПІДСУМКОВА ОЦІНКА ВИКЛАДАЧА (за 12-бальною шкалою):</td>
+                                <td class="p-2.5 border border-slate-400 text-center">12</td>
+                                <td class="p-2.5 border border-slate-400 text-center">_______ / 12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="repDetails" class="space-y-4 text-base"></div>
+
+                <div class="pt-4 border-t border-slate-400 flex flex-col sm:flex-row justify-between gap-4 text-base">
+                    <div><strong>Викладач:</strong> ___________________ Каріна ПАВЛЕНКО</div>
+                    <div><strong>Підпис викладача:</strong> ___________________</div>
+                </div>
+                <div class="pt-3 border-t border-slate-300 text-center text-base font-bold text-slate-900">
+                    Завантажте директорську контрольну роботу в PDF і PDF-файл прикріпіть в Classroom.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const mcqData = [
+            {
+                q: "1. У класичній формулі успіху в бізнесі поєднуються три базові складові: особистість, ідея та ресурси. Чому без сильної особистості навіть вигідна ідея та наявність грошей часто не приводять до успіху?",
+                options: [
+                    "а) Бо саме людина є рушійною силою, яка приймає рішення, долає труднощі та втілює задум у життя.",
+                    "б) Бо гроші заборонено вкладати у нові бізнес-ідеї.",
+                    "в) Бо ідея завжди реалізується автоматично без участі власника.",
+                    "г) Бо ресурси не мають жодного значення для виробництва."
+                ],
+                correct: 0
+            },
+            {
+                q: "2. Підприємець-перевізник каже: «Пальне подорожчало, тому тепер нічого не заробиш — залишається тільки чекати кращих часів». Яка психологічна позиція проявляється у цих словах?",
+                options: [
+                    "а) Зовнішній локус контролю та реактивна позиція замість пошуку рішень у зоні власного впливу.",
+                    "б) Високий рівень проактивності та стратегічного планування.",
+                    "в) Дивергентне мислення в умовах кризи.",
+                    "г) Ефективне використання самоаналізу SWOT."
+                ],
+                correct: 0
+            },
+            {
+                q: "3. Власник автомайстерні поставив мету: «За 4 місяці збільшити кількість повторних звернень клієнтів на 30% завдяки впровадженню електронної сервісної книжки». Яка характеристика цієї мети?",
+                options: [
+                    "а) Вона відповідає критеріям SMART: конкретна, вимірна, досяжна, релевантна й обмежена в часі.",
+                    "б) Вона розмита й не має жодного способу перевірити результат.",
+                    "в) У ній не вказано часових рамок.",
+                    "г) Вона суперечить принципам клієнтоорієнтованості."
+                ],
+                correct: 0
+            },
+            {
+                q: "4. Під час мозкового штурму команда спочатку записує всі найсміливіші ідеї просування нового продукту без жодної критики, а вже потім відбирає найбільш реалістичні. Який принцип вони застосовують?",
+                options: [
+                    "а) Принцип дивергентного мислення (вільної генерації ідей на старті).",
+                    "б) Принцип повної відмови від інновацій.",
+                    "в) Принцип жорсткої економії часу без обговорення.",
+                    "г) Принцип копіювання конкурентів без змін."
+                ],
+                correct: 0
+            },
+            {
+                q: "5. Молодий фахівець захоплюється фотографією та відеозйомкою техніки і перетворив це хобі на комерційний продакшн рекламних роликів для агробізнесу. Яке джерело підприємницької ідеї спрацювало?",
+                options: [
+                    "а) Внутрішнє джерело — особисті інтереси, захоплення та власні здібності.",
+                    "б) Примусове державне замовлення.",
+                    "в) Випадкова покупка готового заводу.",
+                    "г) Відмова від використання цифрових технологій."
+                ],
+                correct: 0
+            },
+            {
+                q: "6. Діючому малому підприємству терміново потрібні кошти на закупівлю сировини та пального до моменту розрахунку з покупцями на термін до 1 року. Який вид кредиту підходить для цього завдання?",
+                options: [
+                    "а) Кредит на поповнення оборотних коштів.",
+                    "б) Довгострокова іпотека на 20 років.",
+                    "в) Позика на купівлю особистого авто для відпочинку.",
+                    "г) Державний штраф за несвоєчасну звітність."
+                ],
+                correct: 0
+            },
+            {
+                q: "7. Спеціаліст із ремонту агротехніки створив блог, де ділиться порадами з підготовки тракторів до сезону, і в шапці профілю написав: «Допомагаю фермерам уникнути простоїв техніки в гарячий сезон». Як називається це формулювання?",
+                options: [
+                    "а) Ціннісна пропозиція особистого бренду.",
+                    "б) Статутний капітал товариства.",
+                    "в) Розподільчий баланс компанії.",
+                    "г) Кредитний договір з банком."
+                ],
+                correct: 0
+            },
+            {
+                q: "8. Підприємець хоче відкрити кав’ярню відомого українського бренду, отримати готові рецептури, дизайн, постачальників і систему навчання персоналу за договором. Який спосіб започаткування бізнесу він обирає?",
+                options: [
+                    "а) Франчайзинг (купівля франшизи).",
+                    "б) Створення благодійного фонду.",
+                    "в) Реорганізацію державного підприємства.",
+                    "г) Пересувну стихійну торгівлю без документів."
+                ],
+                correct: 0
+            }
+        ];
+
+        const matchingTerms = [
+            { id: "m1", label: "1. SWOT-аналіз особистості", correct: "б" },
+            { id: "m2", label: "2. Візуальна ідентичність бренду", correct: "в" },
+            { id: "m3", label: "3. Бізнес-план перед кредитом", correct: "г" },
+            { id: "m4", label: "4. Державна підтримка бізнесу", correct: "а" }
+        ];
+
+        let isTestActive = false;
+        let violations = [];
+        let lastViolationTime = 0;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMessage');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        // Заборона копіювання, вирізання та вставлення тексту
+        ['copy', 'cut', 'paste', 'drop'].forEach(evtName => {
+            document.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                showToast("Копіювання та вставлення тексту заборонено правилами академічної доброчесності!");
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'a'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+                showToast("Комбінації копіювання та вставлення заблоковані.");
+            }
+        });
+
+        function renderQuestions() {
+            const mcqContainer = document.getElementById('mcqContainer');
+            mcqContainer.innerHTML = mcqData.map((item, idx) => `
+                <div class="space-y-2.5">
+                    <p class="font-bold text-slate-900 text-base">${item.q}</p>
+                    <div class="space-y-2 pl-1">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                                <input type="radio" name="mcq_${idx}" value="${oIdx}" class="w-4 h-4 text-blue-800">
+                                <span class="text-base text-slate-800">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const matchingContainer = document.getElementById('matchingContainer');
+            matchingContainer.innerHTML = matchingTerms.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-white">
+                    <span class="font-bold text-base text-slate-800">${t.label}</span>
+                    <select id="${t.id}" class="px-3 py-2 rounded-xl border border-slate-300 text-base font-bold bg-slate-50 focus:border-blue-800 outline-none">
+                        <option value="">Оберіть...</option>
+                        <option value="а">а</option>
+                        <option value="б">б</option>
+                        <option value="в">в</option>
+                        <option value="г">г</option>
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function startTest() {
+            const name = document.getElementById('studentName').value.trim();
+            const group = document.getElementById('studentGroup').value.trim();
+            const agreed = document.getElementById('honestyCheck').checked;
+
+            if (name.split(/\s+/).length < 2) {
+                showToast("Обов’язково впишіть власне прізвище та ім’я повністю!");
+                return;
+            }
+            if (!group) {
+                showToast("Обов’язково впишіть номер вашої групи!");
+                return;
+            }
+            if (!agreed) {
+                showToast("Підтвердіть ознайомлення з правилами академічної доброчесності.");
+                return;
+            }
+
+            renderQuestions();
+            document.getElementById('activeStudentInfo').textContent = `${name} (Група № ${group})`;
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('testScreen').classList.remove('hidden');
+            document.getElementById('statusBadge').classList.remove('hidden');
+            document.getElementById('statusBadge').classList.add('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            isTestActive = true;
+        }
+
+        function recordViolation(reason) {
+            if (!isTestActive) return;
+            const now = Date.now();
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            const timeStr = new Date().toLocaleTimeString('uk-UA');
+            violations.push(`${timeStr} (${reason})`);
+
+            const count = violations.length;
+            const badgeCounter = document.getElementById('violationCounter');
+            badgeCounter.textContent = count;
+            badgeCounter.className = "font-bold text-red-400 text-lg";
+
+            document.getElementById('modalViolationCount').textContent = count;
+            document.getElementById('modalPenaltyPoints').textContent = count;
+            document.getElementById('violationModal').classList.remove('hidden');
+            document.getElementById('violationModal').classList.add('flex');
+        }
+
+        function closeViolationModal() {
+            document.getElementById('violationModal').classList.add('hidden');
+            document.getElementById('violationModal').classList.remove('flex');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isTestActive) {
+                recordViolation("перемикання вкладки або згортання вікна");
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            if (isTestActive) {
+                recordViolation("вихід із фокусу вікна тесту");
+            }
+        });
+
+        function normStr(s) {
+            return (s || "").toLowerCase().replace(/[^а-яіїєґa-z0-9]/g, "");
+        }
+
+        function finishTest() {
+            for (let i = 0; i < mcqData.length; i++) {
+                if (!document.querySelector(`input[name="mcq_${i}"]:checked`)) {
+                    showToast(`Оберіть варіант відповіді у тесті № ${i + 1} (Блок № 1).`);
+                    return;
+                }
+            }
+            for (const t of matchingTerms) {
+                if (!document.getElementById(t.id).value) {
+                    showToast(`Установіть відповідність для "${t.label}" (Блок № 2).`);
+                    return;
+                }
+            }
+
+            isTestActive = false;
+
+            const name = document.getElementById('studentName').value.trim();
+            const group = document.getElementById('studentGroup').value.trim();
+            const finishDate = new Date().toLocaleString('uk-UA');
+
+            // Блок 1
+            let scoreB1 = 0;
+            const b1Rows = mcqData.map((item, idx) => {
+                const selectedVal = parseInt(document.querySelector(`input[name="mcq_${idx}"]:checked`).value, 10);
+                const isRight = selectedVal === item.correct;
+                if (isRight) scoreB1 += 0.5;
+                return `
+                    <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50/50">
+                        <p class="font-bold text-slate-900">${item.q}</p>
+                        <p class="text-sm mt-1">Відповідь студента: <strong>${item.options[selectedVal]}</strong> 
+                        <span class="ml-2 font-bold ${isRight ? 'text-emerald-700' : 'text-red-700'}">[${isRight ? '+0,5 б.' : '0 б. — правильно: ' + item.options[item.correct]}]</span></p>
+                    </div>
+                `;
+            }).join('');
+
+            // Блок 2
+            let scoreB2 = 0;
+            const b2Rows = matchingTerms.map(t => {
+                const val = document.getElementById(t.id).value;
+                const isRight = val === t.correct;
+                if (isRight) scoreB2 += 0.5;
+                return `<div class="mb-1">${t.label}: <strong>${val}</strong> (${isRight ? '+0,5 б.' : '0 б., вірно: ' + t.correct})</div>`;
+            }).join('');
+
+            // Блок 3 (пропуски)
+            const g1Raw = document.getElementById('gap1').value.trim();
+            const g2Raw = document.getElementById('gap2').value.trim();
+            const g3Raw = document.getElementById('gap3').value.trim();
+            const g4Raw = document.getElementById('gap4').value.trim();
+
+            let scoreB3 = 0;
+            const g1Ok = normStr(g1Raw).includes("smart") || normStr(g1Raw).includes("смарт");
+            const g2Ok = normStr(g2Raw).includes("час");
+            const g3Ok = normStr(g3Raw).includes("селфбренд") || normStr(g3Raw).includes("selfbrand");
+            const g4Ok = normStr(g4Raw).includes("автентичніст");
+            if (g1Ok) scoreB3 += 0.5;
+            if (g2Ok) scoreB3 += 0.5;
+            if (g3Ok) scoreB3 += 0.5;
+            if (g4Ok) scoreB3 += 0.5;
+
+            // Блок 4 (бізнес-задача)
+            const paybackVal = parseFloat(document.getElementById('calcPayback').value);
+            const roiVal = parseFloat(document.getElementById('calcRoi').value);
+            const smartAns = document.getElementById('taskSmart').value.trim() || "Відповідь не надано";
+            const valuePropAns = document.getElementById('taskValueProp').value.trim() || "Відповідь не надано";
+
+            let scoreB4Auto = 0;
+            if (Math.abs(paybackVal - 5) < 0.05) scoreB4Auto += 0.5;
+            if (Math.abs(roiVal - 240) < 0.5) scoreB4Auto += 0.5;
+
+            const penalty = violations.length;
+            const rawAuto = scoreB1 + scoreB2 + scoreB3 + scoreB4Auto;
+            const netAuto = Math.max(0, rawAuto - penalty);
+
+            document.getElementById('repStudentName').textContent = name;
+            document.getElementById('repStudentGroup').textContent = group;
+            document.getElementById('repTimestamp').textContent = finishDate;
+
+            const integrityEl = document.getElementById('repIntegrityStatus');
+            const logEl = document.getElementById('repViolationLog');
+            if (penalty === 0) {
+                integrityEl.textContent = "Порушень не зафіксовано (0 виходів із вікна тесту)";
+                integrityEl.className = "font-bold text-emerald-800";
+                logEl.textContent = "";
+            } else {
+                integrityEl.textContent = `Зафіксовано порушень: ${penalty} (штраф -${penalty} б.)`;
+                integrityEl.className = "font-bold text-red-700";
+                logEl.textContent = "Журнал виходів: " + violations.join("; ");
+            }
+
+            document.getElementById('repScoreB1').textContent = `${scoreB1.toFixed(1).replace('.', ',')} / 4,0`;
+            document.getElementById('repScoreB2').textContent = `${scoreB2.toFixed(1).replace('.', ',')} / 2,0`;
+            document.getElementById('repScoreB3').textContent = `${scoreB3.toFixed(1).replace('.', ',')} / 2,0`;
+            document.getElementById('repScoreB4').textContent = `${scoreB4Auto.toFixed(1).replace('.', ',')} (авто) + ____ / 3,0`;
+            document.getElementById('repPenalty').textContent = penalty > 0 ? `-${penalty},0` : "0";
+            document.getElementById('repAutoTotal').textContent = `${netAuto.toFixed(1).replace('.', ',')} б.`;
+
+            document.getElementById('repDetails').innerHTML = `
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-300 pb-1 mb-2">Деталізація Блоку № 1 (Тестові завдання)</h4>
+                    <div class="space-y-2">${b1Rows}</div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-300 pb-1 mb-2">Деталізація Блоку № 2 (Завдання на відповідність)</h4>
+                    <div class="p-3 rounded-lg border border-slate-300 bg-slate-50">${b2Rows}</div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-300 pb-1 mb-2">Деталізація Блоку № 3 (Цілі SMART та селф-брендинг)</h4>
+                    <div class="p-3 rounded-lg border border-slate-300 bg-slate-50 space-y-1">
+                        <p>(1) <strong>${escapeHtml(g1Raw || '—')}</strong> (${g1Ok ? '+0,5 б.' : '0 б., еталон: SMART'})</p>
+                        <p>(2) <strong>${escapeHtml(g2Raw || '—')}</strong> (${g2Ok ? '+0,5 б.' : '0 б., еталон: часі'})</p>
+                        <p>(3) <strong>${escapeHtml(g3Raw || '—')}</strong> (${g3Ok ? '+0,5 б.' : '0 б., еталон: селф-брендинг'})</p>
+                        <p>(4) <strong>${escapeHtml(g4Raw || '—')}</strong> (${g4Ok ? '+0,5 б.' : '0 б., еталон: автентичність'})</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 border-b border-slate-300 pb-1 mb-2">Деталізація Блоку № 4 (Бізнес-задача на мислення)</h4>
+                    <div class="p-3 rounded-lg border border-slate-300 space-y-2">
+                        <p>1а. Термін окупності: <strong>${isNaN(paybackVal) ? '—' : paybackVal + ' міс.'}</strong> <span class="text-sm text-slate-500">(еталон: 5 міс.)</span></p>
+                        <p>1б. Річний ROI: <strong>${isNaN(roiVal) ? '—' : roiVal + '%'}</strong> <span class="text-sm text-slate-500">(еталон: 240%)</span></p>
+                        <div>
+                            <p class="font-bold">2. Ціль на перші 3 місяці за SMART:</p>
+                            <p class="mt-1 bg-slate-50 p-2 rounded border border-slate-200 whitespace-pre-wrap">${escapeHtml(smartAns)}</p>
+                            <p class="text-sm text-slate-600 mt-1 text-right">Оцінка викладача за SMART-ціль: ______ / 1,5 бала</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">3. Ціннісна пропозиція особистого бренду:</p>
+                            <p class="mt-1 bg-slate-50 p-2 rounded border border-slate-200 whitespace-pre-wrap">${escapeHtml(valuePropAns)}</p>
+                            <p class="text-sm text-slate-600 mt-1 text-right">Оцінка викладача за ціннісну пропозицію: ______ / 1,5 бала</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('testScreen').classList.add('hidden');
+            document.getElementById('statusBadge').classList.add('hidden');
+            document.getElementById('reportScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
